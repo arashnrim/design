@@ -5,6 +5,7 @@
 ### Patch Changes
 
 - Installed and configured Changesets for release management
+- Cleaned up code implementation with comments
 
 ## 0.1.0
 
