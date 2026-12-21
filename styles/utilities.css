@@ -1,0 +1,32 @@
+/* Shared layout and typography classes. */
+
+.container {
+  padding: calc(var(--section-padding) / 2) var(--section-padding);
+  position: relative;
+  overflow: hidden;
+}
+
+.title {
+  font-size: var(--title);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: var(--subtitle);
+  margin: 0;
+}
+
+.badge {
+  width: fit-content;
+  background-color: var(--badge-bg);
+  padding: 0.2em 0.5em;
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(0.5em);
+  user-select: none;
+}
+
+@media screen and (min-width: 1024px) {
+  .container {
+    padding: calc(var(--section-padding) / 3) var(--section-padding);
+  }
+}

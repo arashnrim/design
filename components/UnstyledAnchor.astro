@@ -1,0 +1,22 @@
+---
+/**
+ * An <a> with the global link styling (border, padding, weight) removed,
+ * for wrapping logos, cards and other non-text links.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a">;
+---
+
+<a {...Astro.props}>
+  <slot />
+</a>
+
+<style>
+  a {
+    text-decoration: unset;
+    border: unset;
+    padding: unset;
+    font-weight: unset;
+  }
+</style>

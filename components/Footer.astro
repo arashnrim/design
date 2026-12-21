@@ -1,0 +1,76 @@
+---
+/**
+ * The shared terminal-style footer.
+ *
+ * <Footer path="~/blog" repo="https://github.com/arashnrim/blog" />
+ */
+interface Props {
+  /** Shown as the working directory, e.g. "~/blog". */
+  path: string;
+  /** Link to the site's source code. */
+  repo: string;
+  /** Shown as the git branch. */
+  branch?: string;
+  /** Where "@arashnrim" links to. */
+  profile?: string;
+}
+
+const {
+  path,
+  repo,
+  branch = "main",
+  profile = "https://arash.codes/#connect",
+} = Astro.props;
+---
+
+<footer class="container">
+  <code>
+    <code class="footer__path">{path}</code> on{" "}
+    <code class="footer__branch">{branch}</code>
+  </code>
+  <code><code class="footer__prompt">%</code> cat thank-you.txt</code>
+  <code>Thanks for stopping by; keep being awesome!</code>
+  <code>
+    Made with &lt;3 by <a href={profile}>@arashnrim</a>. Wanna{" "}
+    <a href={repo} target="_blank" rel="noopener noreferrer"
+      >have a look at the code</a
+    >?
+  </code>
+</footer>
+
+<style>
+  footer {
+    border-top: 2px solid var(--color-surface);
+    margin-top: calc(var(--section-padding) / 2);
+    display: flex;
+    flex-direction: column;
+  }
+
+  footer * {
+    font-family: var(--mono);
+  }
+
+  .footer__path,
+  .footer__branch,
+  .footer__prompt {
+    display: inline;
+  }
+
+  .footer__path {
+    color: cyan;
+  }
+
+  .footer__branch {
+    color: fuchsia;
+  }
+
+  .footer__prompt {
+    color: lightgreen;
+  }
+
+  @media screen and (min-width: 1024px) {
+    footer {
+      margin-top: calc(var(--section-padding) / 3);
+    }
+  }
+</style>

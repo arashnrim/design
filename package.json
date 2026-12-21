@@ -1,0 +1,37 @@
+{
+  "name": "@arashnrim/design",
+  "version": "0.1.0",
+  "description": "Shared design language (tokens, base styles, fonts and components) for arash.codes and blog.arash.codes.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arashnrim/design.git"
+  },
+  "keywords": ["astro-component", "astro-integration", "design-tokens"],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./styles.css": "./styles/index.css",
+    "./tokens.css": "./styles/tokens.css",
+    "./base.css": "./styles/base.css",
+    "./utilities.css": "./styles/utilities.css",
+    "./components/*": "./components/*",
+    "./fonts/*": "./fonts/*"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "styles",
+    "components",
+    "fonts"
+  ],
+  "peerDependencies": {
+    "astro": "^7.0.0"
+  },
+  "devDependencies": {
+    "astro": "^7.5.2"
+  }
+}
