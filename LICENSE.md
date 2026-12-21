@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2024 Arash Nur Iman
+Copyright (c) 2026 Arash Nur Iman
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

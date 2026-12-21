@@ -1,42 +1,59 @@
-# @arashnrim/design
+# design
 
-The shared design language for [arash.codes](https://arash.codes) and
-[blog.arash.codes](https://blog.arash.codes): design tokens, base styles,
-fonts and a couple of shared Astro components.
+Welcome to the repository of the shared design language behind [my website](https://arash.codes) and [function()](https://blog.arash.codes), my blog! It holds the design tokens, base styles, fonts, and a couple of Astro components that both sites use, so that they look and feel like they belong to the same person.
 
-It's deliberately small. Anything only one site uses stays in that site.
+The source code features the following tech stack:
 
-## What's inside
+|              Technology              | Description of use                                                                                                                    |
+| :----------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------ |
+|     [Astro](https://astro.build)     | The framework both sites are built with. This package ships as an Astro integration that registers the fonts, plus shared components. |
+|              Plain CSS               | The language the tokens and styles are written in. Custom properties make it easy for each site to override whatever it needs to.     |
+| [Changesets](https://changesets.dev) | The tool used to manage versions and the changelog. It lets me tag releases that the sites can pin to.                                |
+
+## Motivations
+
+The website and the blog started out as two separate projects, each with its own copy of the same colours, type scale, fonts, and footer. Every small tweak meant making the same change twice, and I figured now would be a better time than any to unify the design language after both websites have styles that are starting to drift.
+
+This project is intentionally small, but the goal is to at least pull everything common into one place. It's also a little experiment in learning more about linked packages!
+
+<details>
+
+<summary>AI-assisted development notice</summary>
+
+This project was made with the assistance of LLMs. Any implementation done by them have been reviewed.
+
+</details>
+
+## Project structure
 
 ```
 design/
-├── index.js / index.d.ts   Astro integration that registers the fonts, plus `fontStacks`
+├── index.js / index.d.ts     Astro integration that registers the fonts, plus `fontStacks`
 ├── styles/
-│   ├── index.css           imports the three files below, in order
-│   ├── tokens.css          custom properties: colour, type, shape, layout
-│   ├── base.css            element defaults (body, links, headings, code…)
-│   └── utilities.css       .container, .title, .subtitle, .badge
+│   ├── index.css             imports the three files below, in order
+│   ├── tokens.css            custom properties: colour, type, shape, layout
+│   ├── base.css              element defaults (body, links, headings, code…)
+│   └── utilities.css         .container, .title, .subtitle, .badge
 ├── components/
-│   ├── Footer.astro        the terminal-style footer
+│   ├── Footer.astro          the terminal-style footer
 │   └── UnstyledAnchor.astro  an <a> without the global link styling
-└── fonts/                  General Sans + JetBrains Mono (variable, woff2)
+└── fonts/                    General Sans and JetBrains Mono (variable, woff2)
 ```
 
 ### Tokens
 
-| Group      | Tokens                                                                                   |
-| ---------- | ---------------------------------------------------------------------------------------- |
-| Neutrals   | `--color-bg`, `--color-bg-translucent`, `--color-surface`, `--color-surface-strong`, `--color-selection`, `--color-text`, `--color-text-muted` |
-| Accents    | `--color-info`, `--color-warning`, `--color-danger`                                      |
-| Type       | `--sans`, `--mono`, `--body`, `--subtitle`, `--title`, `--code`                          |
-| Shape      | `--radius-sm` (0.5em), `--radius-md` (0.75em), `--radius` (1em)                           |
-| Layout     | `--section-padding` (3em → 6em at 768px → 12em at 1024px), `--measure` (920px)          |
-| Components | `--badge-bg`                                                                             |
+|   Group    | Tokens                                                                                                                                         |
+| :--------: | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+|  Neutrals  | `--color-bg`, `--color-bg-translucent`, `--color-surface`, `--color-surface-strong`, `--color-selection`, `--color-text`, `--color-text-muted` |
+|  Accents   | `--color-info`, `--color-warning`, `--color-danger`                                                                                            |
+|    Type    | `--sans`, `--mono`, `--body`, `--subtitle`, `--title`, `--code`                                                                                |
+|   Shape    | `--radius-sm` (0.5em), `--radius-md` (0.75em), `--radius` (1em)                                                                                |
+|   Layout   | `--section-padding` (3em, then 6em at 768px and 12em at 1024px), `--measure` (920px)                                                           |
+| Components | `--badge-bg`                                                                                                                                   |
 
-Breakpoints can't be custom properties, so they're a convention:
-**768px** (tablet) and **1024px** (desktop).
+Breakpoints can't be custom properties, so they're a convention instead: **768px** for tablets and **1024px** for desktops.
 
-Every token can be overridden per site, e.g. on `:root`:
+Every token can be overridden by a site, such as on `:root`:
 
 ```css
 :root {
@@ -44,15 +61,14 @@ Every token can be overridden per site, e.g. on `:root`:
 }
 ```
 
-## Using it in a site
+## Getting started
 
 ### 1. Add the dependency
 
-Pin to a release tag. The lockfile records the exact commit, so builds
-(including Vercel's) are reproducible.
+Changes are pinned to release tag, automatically produced and managed by Changesets. The lockfile on each site records the exact commit, so builds (including Vercel's) stay reproducible.
 
 ```bash
-pnpm add github:arashnrim/design#v0.1.0
+pnpm add github:arashnrim/design#v0.1.1
 ```
 
 ### 2. Register the integration
@@ -68,8 +84,7 @@ export default defineConfig({
 });
 ```
 
-Config that can't read CSS variables (like astro-expressive-code) can use
-the font stacks directly:
+Some config can't read CSS variables (like `astro-expressive-code`'s), so the font stacks are exported directly too:
 
 ```js
 import design, { fontStacks } from "@arashnrim/design";
@@ -84,7 +99,7 @@ expressiveCode({
 
 ### 3. Load the styles and fonts in the base layout
 
-Import the shared CSS **before** any site styles so that site overrides win.
+The shared CSS should be imported **before** any of the site's own styles, so that the site's overrides win.
 
 ```astro
 ---
@@ -105,25 +120,23 @@ import { Font } from "astro:assets";
 </html>
 ```
 
-Individual layers are also exported (`@arashnrim/design/tokens.css`,
-`/base.css`, `/utilities.css`) if a page only wants some of them.
+If a page only wants some of the styles, the individual layers are exported as well: `@arashnrim/design/tokens.css`, `/base.css`, and `/utilities.css`.
 
 ### Components
 
-`<Footer>`:
+`<Footer>` accepts the following props:
 
-| Prop      | Required | Default                          |
-| --------- | -------- | -------------------------------- |
-| `path`    | yes      | (e.g. `"~/blog"`)                  |
-| `repo`    | yes      | (link to the site's source)        |
-| `branch`  | no       | `"main"`                         |
-| `profile` | no       | `"https://arash.codes/#connect"` |
+|   Prop   | Required | Default                            |
+| :------: | :------: | :--------------------------------- |
+|  `path`  |   Yes    | None (e.g. `"~/blog"`)             |
+|  `repo`  |   Yes    | None (a link to the site's source) |
+| `branch` |    No    | `"main"`                           |
 
-`<UnstyledAnchor>` takes any `<a>` attributes.
+`<UnstyledAnchor>` accepts any attribute an `<a>` would.
 
 ## Working on it locally
 
-Clone this repo **next to** the sites, so they share a parent folder:
+This repository should be cloned **next to** the sites, so that they all share a parent folder:
 
 ```
 ~/code/
@@ -132,70 +145,70 @@ Clone this repo **next to** the sites, so they share a parent folder:
 └── blog/
 ```
 
-Then install this repo's own dependencies once. It needs its own copy of
-`astro`, because a linked package resolves imports from where it actually
-lives, not from the site:
+Then, install this repository's own dependencies once. It needs its own copy of `astro` because a linked package resolves imports from where it actually lives, not from the site:
 
 ```bash
 cd ~/code/design && pnpm install
 ```
 
-Point a site at your working copy:
+After that, point a site at the working copy:
 
 ```bash
 cd ~/code/blog && pnpm link ../design
 ```
 
-`pnpm dev` in the site now hot-reloads edits to the tokens, styles and
-components here, in the browser, without a refresh. The integration lets
-Vite serve this folder while you're linked, so no site config is needed.
+Running `pnpm dev` in the site now hot-reloads any edits to the tokens, styles, and components here, without needing a refresh. The integration lets Vite serve this folder while it's linked, so no extra site config is needed.
 
-`pnpm link` doesn't touch `package.json`. It adds an override to the site's
-`pnpm-workspace.yaml` (creating the file if needed):
+`pnpm link` doesn't touch `package.json`; instead, it adds an override to the site's `pnpm-workspace.yaml` (creating the file if needed):
 
 ```yaml
 overrides:
   "@arashnrim/design": link:../design
 ```
 
-**Don't commit that.** `../design` doesn't exist on Vercel, so the deploy
-would fail. To go back to the released version:
+**Don't commit that!** `../design` doesn't exist on Vercel, so the deploy would fail. To go back to the released version:
 
-- **pnpm 12** (the blog): `pnpm unlink @arashnrim/design` removes the
-  override, and the file too if pnpm created it.
-- **pnpm 10** (the website): `pnpm unlink` says "Nothing to unlink" and
-  leaves the override in place. Delete those two lines from
-  `pnpm-workspace.yaml` by hand, then run `pnpm install`.
+- **pnpm 12** (the blog): `pnpm unlink @arashnrim/design` removes the override, along with the file if pnpm created it.
+- **pnpm 10** (the website): `pnpm unlink` says "Nothing to unlink" and leaves the override in place. Delete those two lines from `pnpm-workspace.yaml` by hand, then run `pnpm install`.
 
-> **Why the sibling folders?** Astro 7 mistakes a linked `.astro` file for a
-> path inside the site when the two share no parent folder besides `/`
-> (e.g. `/home/…` vs `/tmp/…`, or different drives on Windows), and the build
-> fails with `No cached compile metadata found`. Keeping the repos side by
-> side avoids it.
+> **Why the sibling folders?** Astro 7 mistakes a linked `.astro` file for a path inside the site when the two share no parent folder besides `/` (like `/home/…` and `/tmp/…`, or different drives on Windows), and the build fails with `No cached compile metadata found`. Keeping the repositories side by side avoids that entirely.
 
 ## Releasing
 
-1. Make the change, bump `version` in `package.json` and add a line to
-   `CHANGELOG.md`.
-2. Commit, then tag and push:
+1. Make the change, then describe it with a changeset:
 
    ```bash
-   git tag v0.2.0 && git push origin main --tags
+   pnpm changeset
    ```
 
-3. In each site, move to the new tag:
+2. Apply the pending changesets, which bumps `version` in `package.json` and updates `CHANGELOG.md`:
+
+   ```bash
+   pnpm changeset version
+   ```
+
+3. Commit, then create the tag and push it:
+
+   ```bash
+   pnpm changeset git-tag && git push origin main --follow-tags
+   ```
+
+4. In each site, move to the new tag:
 
    ```bash
    pnpm add github:arashnrim/design#v0.2.0
    ```
 
-Versioning is semver-ish: renaming or removing a token, class or component
-prop is a breaking change (bump the minor while we're on `0.x`).
+Versioning is semver-ish: renaming or removing a token, class, or component prop counts as a breaking change, which bumps the minor version while this is still on `0.x`.
 
-## Licences
+## Contributing
 
-Code is MIT (see `LICENSE.md`). The fonts are their authors' and keep their
-own licences: [General Sans](https://www.fontshare.com/fonts/general-sans)
-(Indian Type Foundry, ITF Free Font License) and
-[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (SIL Open Font
-License 1.1).
+This project is **_not_ accepting major contributions** as it is personal. However, if there is an issue — like a visual bug, a token that doesn't behave as described, or other kinds of weird things happening — please feel free to [create an issue](https://github.com/arashnrim/design/issues/new).
+
+If you would like to leave comments about the source code — like possible design and code improvements, or other kinds of feedback — please feel free to [create an issue](https://github.com/arashnrim/design/issues/new) too if you wish!
+
+## Licence
+
+This repository is made open-source with the [MIT License](https://github.com/arashnrim/design/blob/main/LICENSE.md), meaning that you are allowed to modify and distribute the source code as well as use it for private and commercial use provided that the licence and copyright notices are retained. For more information, visit the link above to learn what is permitted by the licence.
+
+The fonts, however, belong to their authors and keep their own licences: [General Sans](https://www.fontshare.com/fonts/general-sans) by the Indian Type Foundry is under the ITF Free Font License, and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) is under the SIL Open Font License 1.1.
