@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+### Patch Changes
+
+- Installed and configured Changesets for release management
+
 ## 0.1.0
 
 First release, extracted from `arashnrim/website` and `arashnrim/blog`.
