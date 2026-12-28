@@ -1,6 +1,6 @@
 # design
 
-Welcome to the repository of the shared design language behind [my website](https://arash.codes) and [function()](https://blog.arash.codes), my blog! It holds the design tokens, base styles, fonts, and a couple of Astro components that both sites use, so that they look and feel like they belong to the same person.
+Welcome to the repository of the shared design language behind [my website](https://arash.codes), [function()](https://blog.arash.codes) (my blog), and [my guestbook](https://guestbook.arash.codes)! It holds the design tokens, base styles, fonts, and a couple of Astro components that all three sites use, so that they look and feel like they belong to the same person. [Δ Delta](https://garden.arash.codes), my digital garden, borrows the colours and fonts too.
 
 The source code features the following tech stack:
 
@@ -115,7 +115,7 @@ import { Font } from "astro:assets";
   </head>
   <body>
     <slot />
-    <Footer path="~/blog" repo="https://github.com/arashnrim/blog" />
+    <Footer path="~/blog" repoURL="https://github.com/arashnrim/blog" />
   </body>
 </html>
 ```
@@ -126,11 +126,11 @@ If a page only wants some of the styles, the individual layers are exported as w
 
 `<Footer>` accepts the following props:
 
-|   Prop   | Required | Default                            |
-| :------: | :------: | :--------------------------------- |
-|  `path`  |   Yes    | None (e.g. `"~/blog"`)             |
-|  `repo`  |   Yes    | None (a link to the site's source) |
-| `branch` |    No    | `"main"`                           |
+|   Prop    | Required | Default                            |
+| :-------: | :------: | :--------------------------------- |
+|  `path`   |   Yes    | None (e.g. `"~/blog"`)             |
+| `repoURL` |   Yes    | None (a link to the site's source) |
+| `branch`  |    No    | `"main"`                           |
 
 `<UnstyledAnchor>` accepts any attribute an `<a>` would.
 
