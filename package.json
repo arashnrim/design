@@ -1,6 +1,6 @@
 {
   "name": "@arashnrim/design",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared design language (tokens, base styles, fonts and components) for arash.codes and blog.arash.codes.",
   "type": "module",
   "license": "MIT",
@@ -22,6 +22,10 @@
       "types": "./general-sans.d.ts",
       "default": "./general-sans.js"
     },
+    "./link-preview": {
+      "types": "./link-preview.d.ts",
+      "default": "./link-preview.js"
+    },
     "./styles.css": "./styles/index.css",
     "./tokens.css": "./styles/tokens.css",
     "./base.css": "./styles/base.css",
@@ -37,13 +41,21 @@
     "index.d.ts",
     "general-sans.js",
     "general-sans.d.ts",
+    "link-preview.js",
+    "link-preview.d.ts",
     "bin.js",
     "styles",
     "components",
     "fonts"
   ],
   "peerDependencies": {
+    "@takumi-rs/core": "^2.23.0",
     "astro": "^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@takumi-rs/core": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@changesets/changelog-github": "^2.0.1",

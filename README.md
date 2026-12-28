@@ -30,6 +30,7 @@ This project was made with the assistance of LLMs. Any implementation done by th
 design/
 ├── index.js / index.d.ts     Astro integration that registers the fonts, plus `fontStacks`
 ├── general-sans.js / .d.ts   downloads General Sans from Fontshare
+├── link-preview.js / .d.ts   draws the images shown when a link is shared
 ├── bin.js                    the same download as a command, for sites without Astro
 ├── styles/
 │   ├── index.css             imports the three files below, in order
@@ -70,7 +71,7 @@ Every token can be overridden by a site, such as on `:root`:
 Changes are pinned to release tag, automatically produced and managed by Changesets. The lockfile on each site records the exact commit, so builds (including Vercel's) stay reproducible.
 
 ```bash
-pnpm add github:arashnrim/design#v0.2.0
+pnpm add github:arashnrim/design#v0.3.0
 ```
 
 ### 2. Register the integration
@@ -142,6 +143,25 @@ If a page only wants some of the styles, the individual layers are exported as w
 
 `<UnstyledAnchor>` accepts any attribute an `<a>` would.
 
+### Link previews
+
+`@arashnrim/design/link-preview` draws the images that apps show for a shared link, using [Takumi](https://takumi.kane.tw). Only the blog and the garden need it, since they have a different image for each page. Those sites have to add `@takumi-rs/core` themselves; the others can go without it.
+
+```js
+import { createLinkPreviews } from "@arashnrim/design/link-preview";
+
+// General Sans is kept in (or downloaded to) this folder.
+const previews = await createLinkPreviews("node_modules/.astro/general-sans");
+
+const png = await previews.renderTitle("Hello, world!", {
+  before: { text: "fn(", font: "mono" },
+  after: { text: ")", font: "mono" },
+  gap: 0.04,
+});
+```
+
+Titles are all drawn at the same size and broken into up to four lines. Only a title too long for that is drawn smaller.
+
 ## Working on it locally
 
 This repository should be cloned **next to** the sites, so that they all share a parent folder:
@@ -204,7 +224,7 @@ overrides:
 4. In each site, move to the new tag:
 
    ```bash
-   pnpm add github:arashnrim/design#v0.2.0
+   pnpm add github:arashnrim/design#v0.3.0
    ```
 
 Versioning is semver-ish: renaming or removing a token, class, or component prop counts as a breaking change, which bumps the minor version while this is still on `0.x`.

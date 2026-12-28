@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+### Minor Changes
+
+- Added `@arashnrim/design/link-preview`, which draws the images shown when a
+  link to a site is shared. It needs `@takumi-rs/core`, an optional peer
+  dependency.
+
 ## 0.2.0
 
 ### Minor Changes
