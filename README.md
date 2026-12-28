@@ -29,6 +29,8 @@ This project was made with the assistance of LLMs. Any implementation done by th
 ```
 design/
 ├── index.js / index.d.ts     Astro integration that registers the fonts, plus `fontStacks`
+├── general-sans.js / .d.ts   downloads General Sans from Fontshare
+├── bin.js                    the same download as a command, for sites without Astro
 ├── styles/
 │   ├── index.css             imports the three files below, in order
 │   ├── tokens.css            custom properties: colour, type, shape, layout
@@ -37,7 +39,7 @@ design/
 ├── components/
 │   ├── Footer.astro          the terminal-style footer
 │   └── UnstyledAnchor.astro  an <a> without the global link styling
-└── fonts/                    General Sans and JetBrains Mono (variable, woff2)
+└── fonts/                    JetBrains Mono (variable, woff2)
 ```
 
 ### Tokens
@@ -68,7 +70,7 @@ Every token can be overridden by a site, such as on `:root`:
 Changes are pinned to release tag, automatically produced and managed by Changesets. The lockfile on each site records the exact commit, so builds (including Vercel's) stay reproducible.
 
 ```bash
-pnpm add github:arashnrim/design#v0.1.1
+pnpm add github:arashnrim/design#v0.2.0
 ```
 
 ### 2. Register the integration
@@ -96,6 +98,12 @@ expressiveCode({
   },
 });
 ```
+
+#### Why does it download a font?
+
+[General Sans](https://www.fontshare.com/fonts/general-sans) is free to use on our own sites, but [its licence](https://www.fontshare.com/licenses/itf-ffl) doesn't allow sharing the files through a repository like this one. So the first build downloads them from Fontshare and keeps them in Astro's cache (`node_modules/.astro/general-sans/`). If that fails, the build stops instead of going live without the font, which is what Astro's own Fontshare provider would do.
+
+Anything else that needs the font files can call `fetchGeneralSans(directory)` from `@arashnrim/design/general-sans`, or run `design-fonts <directory>`, like the garden does. Just **don't commit them!**
 
 ### 3. Load the styles and fonts in the base layout
 
@@ -211,4 +219,4 @@ If you would like to leave comments about the source code — like possible desi
 
 This repository is made open-source with the [MIT License](https://github.com/arashnrim/design/blob/main/LICENSE.md), meaning that you are allowed to modify and distribute the source code as well as use it for private and commercial use provided that the licence and copyright notices are retained. For more information, visit the link above to learn what is permitted by the licence.
 
-The fonts, however, belong to their authors and keep their own licences: [General Sans](https://www.fontshare.com/fonts/general-sans) by the Indian Type Foundry is under the ITF Free Font License, and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) is under the SIL Open Font License 1.1.
+The fonts, however, belong to their authors and keep their own licences: [General Sans](https://www.fontshare.com/fonts/general-sans) by the Indian Type Foundry is under the [ITF Free Font License](https://www.fontshare.com/licenses/itf-ffl), which doesn't allow sharing the files through a repository, so they're downloaded from Fontshare instead of being kept here. [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) is included, and is under the SIL Open Font License 1.1.

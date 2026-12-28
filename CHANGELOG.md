@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+### Minor Changes
+
+- General Sans is now downloaded from Fontshare when a site builds, instead of
+  being kept in this package. `fonts/GeneralSans-*.woff2` are gone; sites that
+  used them directly can run `design-fonts <directory>` or call
+  `fetchGeneralSans(directory)`.
+
 ## 0.1.1
 
 ### Patch Changes

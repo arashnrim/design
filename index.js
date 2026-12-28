@@ -1,5 +1,6 @@
 import { fontProviders } from "astro/config";
 import { fileURLToPath } from "node:url";
+import { fetchGeneralSans } from "./general-sans.js";
 
 /** This package's folder on disk (a symlink target when `pnpm link`ed). */
 const packageRoot = fileURLToPath(new URL(".", import.meta.url));
@@ -19,8 +20,9 @@ export const fontStacks = {
 };
 
 /**
- * Registers the shared fonts (General Sans and JetBrains Mono) with Astro's
- * Fonts API. Sites still need to render them in <head> with
+ * Registers the shared fonts with Astro's Fonts API: General Sans, downloaded
+ * from Fontshare, and JetBrains Mono, shipped in this package. Sites still need
+ * to render them in <head> with
  *
  *   <Font cssVariable="--font-general-sans" />
  *   <Font cssVariable="--font-jetbrains-mono" />
@@ -31,7 +33,7 @@ export default function design() {
   return {
     name: "@arashnrim/design",
     hooks: {
-      "astro:config:setup": ({ command, config, updateConfig }) => {
+      "astro:config:setup": async ({ command, config, updateConfig }) => {
         if (command === "dev") {
           // When this package is `pnpm link`ed from outside the site, Vite
           // refuses to serve its files to the browser. Allow it explicitly.
@@ -46,6 +48,12 @@ export default function design() {
           });
         }
 
+        // Astro has its own Fontshare provider, but when Fontshare is down it only
+        // logs a warning and builds the site without the font.
+        const generalSans = await fetchGeneralSans(
+          fileURLToPath(new URL("./general-sans/", config.cacheDir)),
+        );
+
         updateConfig({
           fonts: [
             {
@@ -55,12 +63,12 @@ export default function design() {
               options: {
                 variants: [
                   {
-                    src: [font("GeneralSans-Variable.woff2")],
+                    src: [generalSans.normal],
                     weight: "500 700",
                     style: "normal",
                   },
                   {
-                    src: [font("GeneralSans-VariableItalic.woff2")],
+                    src: [generalSans.italic],
                     weight: "500 700",
                     style: "italic",
                   },
