@@ -1,5 +1,3 @@
-/* Element-level defaults shared by every site. */
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 2em;

@@ -17,13 +17,16 @@ export interface LinkPreviewMark {
 }
 
 export interface LinkPreviews {
+  /** Draws a site's name. */
   renderName(name: LinkPreviewText): Promise<Uint8Array<ArrayBuffer>>;
+  /** Draws a page's title, broken into lines, with a site's mark around it. */
   renderTitle(
     title: string,
     mark: LinkPreviewMark,
   ): Promise<Uint8Array<ArrayBuffer>>;
 }
 
+/** `fontDirectory` is where General Sans is, or should be downloaded to. */
 export declare function createLinkPreviews(
   fontDirectory: string,
 ): Promise<LinkPreviews>;

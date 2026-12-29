@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "nodenext",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": ["node"],
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noImplicitAny": false,
+    "useUnknownInCatchVariables": false,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  // Listed one by one because `include` skips a .js file with a .d.ts beside it.
+  "files": [
+    "src/index.js",
+    "src/fonts.js",
+    "src/link-preview.js",
+    "src/motion.js",
+    "src/bin.js"
+  ]
+}

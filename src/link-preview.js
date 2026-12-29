@@ -2,21 +2,13 @@ import { Renderer } from "@takumi-rs/core";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join } from "node:path";
-import { fetchGeneralSans } from "./general-sans.js";
-
-/*
- * Draws the images shown when a link to one of the sites is shared. Everything
- * stays above the bottom of the image because X lays the page's title over it,
- * and the text is large because previews are often shown at about a quarter of
- * this size.
- *
- * Images can't read CSS, so the colours repeat `--color-bg`, `--color-text` and
- * `--color-surface-strong` from `styles/tokens.css`.
- */
+import { fetchGeneralSans } from "./fonts.js";
 
 export const LINK_PREVIEW_WIDTH = 1200;
 export const LINK_PREVIEW_HEIGHT = 630;
 
+// Everything stays above the bottom of the image because X lays the page's title
+// over it, and the text is large because previews are often shown much smaller.
 const LEFT = 96;
 const TOP = 106;
 const TEXT_WIDTH = LINK_PREVIEW_WIDTH - 2 * LEFT;
@@ -35,12 +27,12 @@ const FONTS = {
 };
 
 const textNode = ({ text, font = "sans" }, fontSize) => ({
-  type: "text",
+  type: /** @type {const} */ ("text"),
   text,
   style: { ...FONTS[font], fontSize, lineHeight: 1, whiteSpace: "nowrap" },
 });
 
-/** Every way to split words into the given number of lines. */
+// Returns every possible way to split the words into that many lines.
 function splitIntoLines(words, count) {
   if (count === 1) return [[words.join(" ")]];
 
@@ -53,11 +45,7 @@ function splitIntoLines(words, count) {
   return splits;
 }
 
-/**
- * Loads the fonts and returns the functions that draw link previews as PNGs.
- *
- * @param {string} fontDirectory Where General Sans is, or should be downloaded to.
- */
+/** @type {typeof import("./link-preview.js").createLinkPreviews} */
 export async function createLinkPreviews(fontDirectory) {
   // Resolved from the site, because Astro bundles this file into its build and
   // relative paths stop working.
@@ -78,7 +66,6 @@ export async function createLinkPreviews(fontDirectory) {
     style: "italic",
   });
 
-  /** Measures some text's width at `MEASURE_SIZE`. */
   async function measure(segment) {
     const { children } = await renderer.measure({
       type: "container",
@@ -94,11 +81,9 @@ export async function createLinkPreviews(fontDirectory) {
     return children[0].width;
   }
 
-  /**
-   * Breaks a title into as few lines as it needs, with room for `before` at the
-   * start of every line and `after` at the end of the last. Only titles that
-   * are too long for `MAX_LINES` get a smaller font size.
-   */
+  // Breaks a title into as few lines as it needs, with room for `before` at the
+  // start of every line and `after` at the end of the last. Only titles that are
+  // too long for `MAX_LINES` get a smaller font size.
   async function fitTitle(title, before, after) {
     const words = title.trim().split(/\s+/);
     const widths = new Map();
@@ -145,6 +130,7 @@ export async function createLinkPreviews(fontDirectory) {
           display: "flex",
           width: LINK_PREVIEW_WIDTH,
           height: LINK_PREVIEW_HEIGHT,
+          // Images can't read CSS, so these repeat colours from `tokens.css`.
           color: "#ffffff",
           backgroundColor: "#0a0a0a",
           backgroundImage:
@@ -177,10 +163,8 @@ export async function createLinkPreviews(fontDirectory) {
   }
 
   return {
-    /** Draws a site's name. */
     renderName: (name) => render(textNode(name, FONT_SIZE)),
 
-    /** Draws a page's title, broken into lines, with a site's mark around it. */
     async renderTitle(title, { before, after, gap = 0 }) {
       const { fontSize, lines } = await fitTitle(
         title,

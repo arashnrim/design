@@ -1,11 +1,3 @@
-/*
- * Design tokens. Everything here is a custom property, so sites can
- * override any value on :root (or on a single element) without forking.
- *
- * Breakpoints can't be custom properties (media queries don't read them):
- *   tablet  — min-width: 768px
- *   desktop — min-width: 1024px
- */
 :root {
   /* Colour: neutrals */
   --color-bg: #0a0a0a;

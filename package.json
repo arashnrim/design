@@ -1,6 +1,6 @@
 {
   "name": "@arashnrim/design",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Shared design language (tokens, base styles, fonts and components) for arash.codes and blog.arash.codes.",
   "type": "module",
   "license": "MIT",
@@ -15,20 +15,20 @@
   ],
   "exports": {
     ".": {
-      "types": "./index.d.ts",
-      "default": "./index.js"
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
     },
-    "./general-sans": {
-      "types": "./general-sans.d.ts",
-      "default": "./general-sans.js"
+    "./fonts": {
+      "types": "./src/fonts.d.ts",
+      "default": "./src/fonts.js"
     },
     "./link-preview": {
-      "types": "./link-preview.d.ts",
-      "default": "./link-preview.js"
+      "types": "./src/link-preview.d.ts",
+      "default": "./src/link-preview.js"
     },
     "./motion": {
-      "types": "./motion.d.ts",
-      "default": "./motion.js"
+      "types": "./src/motion.d.ts",
+      "default": "./src/motion.js"
     },
     "./styles.css": "./styles/index.css",
     "./tokens.css": "./styles/tokens.css",
@@ -38,22 +38,17 @@
     "./fonts/*": "./fonts/*"
   },
   "bin": {
-    "design-fonts": "./bin.js"
+    "design-fonts": "./src/bin.js"
   },
   "files": [
-    "index.js",
-    "index.d.ts",
-    "general-sans.js",
-    "general-sans.d.ts",
-    "link-preview.js",
-    "link-preview.d.ts",
-    "motion.js",
-    "motion.d.ts",
-    "bin.js",
+    "src",
     "styles",
     "components",
     "fonts"
   ],
+  "scripts": {
+    "check": "tsc"
+  },
   "peerDependencies": {
     "@takumi-rs/core": "^2.23.0",
     "astro": "^7.0.0"
@@ -66,6 +61,9 @@
   "devDependencies": {
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
-    "astro": "^7.5.2"
+    "@takumi-rs/core": "^2.24.1",
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.2",
+    "typescript": "^7.1.2"
   }
 }

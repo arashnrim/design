@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+### Minor Changes
+
+- Moved the code into `src/` and renamed `@arashnrim/design/general-sans` to
+  `@arashnrim/design/fonts`. `fetchGeneralSans` itself is unchanged.
+
 ## 0.4.0
 
 ### Minor Changes

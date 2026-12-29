@@ -28,11 +28,13 @@ This project was made with the assistance of LLMs. Any implementation done by th
 
 ```
 design/
-├── index.js / index.d.ts     Astro integration that registers the fonts, plus `fontStacks`
-├── general-sans.js / .d.ts   downloads General Sans from Fontshare
-├── link-preview.js / .d.ts   draws the images shown when a link is shared
-├── motion.js / .d.ts         eases things into place as they're scrolled to
-├── bin.js                    the same download as a command, for sites without Astro
+├── src/
+│   ├── index.js              Astro integration that registers the fonts, plus `fontStacks`
+│   ├── fonts.js              downloads General Sans from Fontshare
+│   ├── link-preview.js       draws the images shown when a link is shared
+│   ├── motion.js             eases things into place as they're scrolled to
+│   ├── bin.js                the same download as a command, for sites without Astro
+│   └── *.d.ts                types for each of the above
 ├── styles/
 │   ├── index.css             imports the three files below, in order
 │   ├── tokens.css            custom properties: colour, type, shape, layout
@@ -72,7 +74,7 @@ Every token can be overridden by a site, such as on `:root`:
 Changes are pinned to release tag, automatically produced and managed by Changesets. The lockfile on each site records the exact commit, so builds (including Vercel's) stay reproducible.
 
 ```bash
-pnpm add github:arashnrim/design#v0.4.0
+pnpm add github:arashnrim/design#v0.5.0
 ```
 
 ### 2. Register the integration
@@ -105,7 +107,7 @@ expressiveCode({
 
 [General Sans](https://www.fontshare.com/fonts/general-sans) is free to use on our own sites, but [its licence](https://www.fontshare.com/licenses/itf-ffl) doesn't allow sharing the files through a repository like this one. So the first build downloads them from Fontshare and keeps them in Astro's cache (`node_modules/.astro/general-sans/`). If that fails, the build stops instead of going live without the font, which is what Astro's own Fontshare provider would do.
 
-Anything else that needs the font files can call `fetchGeneralSans(directory)` from `@arashnrim/design/general-sans`, or run `design-fonts <directory>`, like the garden does. Just **don't commit them!**
+Anything else that needs the font files can call `fetchGeneralSans(directory)` from `@arashnrim/design/fonts`, or run `design-fonts <directory>`, like the garden does. Just **don't commit them!**
 
 ### 3. Load the styles and fonts in the base layout
 
@@ -229,6 +231,16 @@ overrides:
 
 > **Why the sibling folders?** Astro 7 mistakes a linked `.astro` file for a path inside the site when the two share no parent folder besides `/` (like `/home/…` and `/tmp/…`, or different drives on Windows), and the build fails with `No cached compile metadata found`. Keeping the repositories side by side avoids that entirely.
 
+### Why isn't it in TypeScript?
+
+The sites install this repository as it is, without a build step, and Node refuses to run TypeScript from inside `node_modules`. So the code is JavaScript, with its types in the `.d.ts` files beside it. After changing either, check that they still agree:
+
+```bash
+pnpm check
+```
+
+`styles/` and `fonts/` stay outside `src/` because the garden refers to their files by path.
+
 ## Releasing
 
 1. Make the change, then describe it with a changeset:
@@ -252,7 +264,7 @@ overrides:
 4. In each site, move to the new tag:
 
    ```bash
-   pnpm add github:arashnrim/design#v0.4.0
+   pnpm add github:arashnrim/design#v0.5.0
    ```
 
 Versioning is semver-ish: renaming or removing a token, class, or component prop counts as a breaking change, which bumps the minor version while this is still on `0.x`.

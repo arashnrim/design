@@ -1,37 +1,20 @@
-/*
- * Entrance animations: things ease into place the first time they're scrolled
- * to. Nothing is hidden beforehand, so a page without JavaScript (or with
- * reduced motion turned on) simply shows everything where it belongs.
- */
-
 const EASING = "cubic-bezier(.22, .61, .36, 1)";
 const DURATION = 500;
 const ICON_DURATION = 560;
 
-/** Time between siblings that enter together, and the longest any may wait. */
 const STAGGER = 85;
 const MAX_DELAY = 360;
 
-/** How much of an element has to be in view before it enters. */
 const THRESHOLD = 0.1;
 
-/** The usual entrances, so that the same kind of thing moves alike everywhere. */
+/** @type {typeof import("./motion.js").entrances} */
 export const entrances = {
-  /** Cards and list items, which rise into place. */
   card: { from: "0 14px", opacity: 0.58 },
-  /** Cards in a row that scrolls sideways, which come in from the right. */
   row: { from: "16px 0", opacity: 0.58 },
-  /** Short introductions. Subtle, so the words can be read straight away. */
   text: { from: "0 6px", opacity: 0.8 },
 };
 
-/**
- * Animates elements the first time they come into view.
- *
- * @param {Record<string, import("./motion.js").Entrance>} rules
- *   Selectors, and the entrance their elements make.
- * @returns {() => void} Stops watching and ends any entrance still playing.
- */
+/** @type {typeof import("./motion.js").observeEntrances} */
 export function observeEntrances(rules) {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   if (
@@ -72,7 +55,7 @@ export function observeEntrances(rules) {
         if (document.hidden) continue;
 
         // Stagger siblings across observer callbacks without queuing long delays.
-        const group = element.parentElement;
+        const group = element.parentElement ?? element;
         const now = performance.now();
         const wait = (nextStart.get(group) ?? now) - now;
         const delay = Math.min(MAX_DELAY, Math.max(0, wait));

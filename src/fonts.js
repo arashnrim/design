@@ -2,12 +2,9 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-/**
- * General Sans's licence doesn't allow sharing its files through a repository,
- * so they're downloaded from Fontshare when a site builds. These are the
- * variable files listed by https://api.fontshare.com/v2/css?f[]=general-sans@1,2
- */
-const FILES = {
+// General Sans's licence doesn't allow sharing its files through a repository.
+// These are the ones in https://api.fontshare.com/v2/css?f[]=general-sans@1,2
+const GENERAL_SANS = {
   normal: {
     name: "GeneralSans-Variable.woff2",
     url: "https://cdn.fontshare.com/wf/LHQJ5KSAL7VGAEIDSTEXCCOIUKFLT2I6/GW57XUEG4ZBVMLZZTQZTGYPROITRRQ5W/JA3IZUEMJ2J6WWT2OQVJOAWDXO3YL4YG.woff2",
@@ -45,18 +42,12 @@ async function fetchFile(directory, file) {
   }
 }
 
-/**
- * Downloads General Sans into `directory`, unless it's already there, and
- * returns the paths to its files. Throws if it can't, so that a site never goes
- * live without its font.
- *
- * @param {string} directory Where to keep the files. Don't commit it!
- */
+/** @type {typeof import("./fonts.js").fetchGeneralSans} */
 export async function fetchGeneralSans(directory) {
   await mkdir(directory, { recursive: true });
   const [normal, italic] = await Promise.all([
-    fetchFile(directory, FILES.normal),
-    fetchFile(directory, FILES.italic),
+    fetchFile(directory, GENERAL_SANS.normal),
+    fetchFile(directory, GENERAL_SANS.italic),
   ]);
   return { normal, italic };
 }

@@ -1,44 +1,28 @@
 import { fontProviders } from "astro/config";
 import { fileURLToPath } from "node:url";
-import { fetchGeneralSans } from "./general-sans.js";
+import { fetchGeneralSans } from "./fonts.js";
 
-/** This package's folder on disk (a symlink target when `pnpm link`ed). */
-const packageRoot = fileURLToPath(new URL(".", import.meta.url));
+const packageRoot = fileURLToPath(new URL("..", import.meta.url));
 
-/** Resolves a font file shipped in this package to an absolute path. */
 const font = (file) =>
-  fileURLToPath(new URL(`./fonts/${file}`, import.meta.url));
+  fileURLToPath(new URL(`../fonts/${file}`, import.meta.url));
 
-/**
- * Font stacks, for config that can't read CSS custom properties
- * (e.g. astro-expressive-code's `styleOverrides`). These mirror
- * `--sans` and `--mono` in `styles/tokens.css`.
- */
+// Keep these in step with `--sans` and `--mono` in `styles/tokens.css`.
 export const fontStacks = {
   sans: 'var(--font-general-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif',
   mono: 'var(--font-jetbrains-mono), "Courier New", Courier, monospace',
 };
 
-/**
- * Registers the shared fonts with Astro's Fonts API: General Sans, downloaded
- * from Fontshare, and JetBrains Mono, shipped in this package. Sites still need
- * to render them in <head> with
- *
- *   <Font cssVariable="--font-general-sans" />
- *   <Font cssVariable="--font-jetbrains-mono" />
- *
- * @returns {import("astro").AstroIntegration}
- */
+/** @type {typeof import("./index.js").default} */
 export default function design() {
   return {
     name: "@arashnrim/design",
     hooks: {
       "astro:config:setup": async ({ command, config, updateConfig }) => {
         if (command === "dev") {
-          // When this package is `pnpm link`ed from outside the site, Vite
-          // refuses to serve its files to the browser. Allow it explicitly.
-          // Setting `fs.allow` turns off Vite's own workspace-root detection,
-          // so the site's root has to be listed too.
+          // Vite won't serve a `pnpm link`ed package unless it's allowed here.
+          // Setting this turns off Vite's own detection of the site's root, so
+          // that has to be listed too.
           updateConfig({
             vite: {
               server: {
