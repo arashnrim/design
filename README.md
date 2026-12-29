@@ -31,6 +31,7 @@ design/
 ├── index.js / index.d.ts     Astro integration that registers the fonts, plus `fontStacks`
 ├── general-sans.js / .d.ts   downloads General Sans from Fontshare
 ├── link-preview.js / .d.ts   draws the images shown when a link is shared
+├── motion.js / .d.ts         eases things into place as they're scrolled to
 ├── bin.js                    the same download as a command, for sites without Astro
 ├── styles/
 │   ├── index.css             imports the three files below, in order
@@ -71,7 +72,7 @@ Every token can be overridden by a site, such as on `:root`:
 Changes are pinned to release tag, automatically produced and managed by Changesets. The lockfile on each site records the exact commit, so builds (including Vercel's) stay reproducible.
 
 ```bash
-pnpm add github:arashnrim/design#v0.3.0
+pnpm add github:arashnrim/design#v0.4.0
 ```
 
 ### 2. Register the integration
@@ -162,6 +163,33 @@ const png = await previews.renderTitle("Hello, world!", {
 
 Titles are all drawn at the same size and broken into up to four lines. Only a title too long for that is drawn smaller.
 
+### Motion
+
+`@arashnrim/design/motion` eases things into place the first time they're scrolled to. Give it the selectors to watch and the entrance each should make:
+
+```astro
+<script>
+  import { entrances, observeEntrances } from "@arashnrim/design/motion";
+
+  observeEntrances({
+    "#preface > p": entrances.text,
+    ".post": entrances.card,
+  });
+</script>
+```
+
+|     Entrance     | Movement                                  | Meant for                               |
+| :--------------: | :---------------------------------------- | :-------------------------------------- |
+| `entrances.card` | Rises 14px, fading in from 58%            | Cards and list items                    |
+| `entrances.row`  | Slides in 16px from the right, fading too | Cards in a row that scrolls sideways    |
+| `entrances.text` | Rises 6px, fading in from 80%             | Short introductions, not whole articles |
+
+A site can also describe its own, as in `{ from: "0 10px", opacity: 0.58, icon: "svg" }`, where `icon` is something inside the element that should grow slightly.
+
+Nothing is hidden before it enters, so pages still work without JavaScript, and nothing moves for visitors who prefer reduced motion. `observeEntrances` returns a function that stops it, for sites that swap pages without reloading (like the garden).
+
+**Leave articles still.** Text that moves while someone is reading it is distracting, so this is for the pages that lead to them.
+
 ## Working on it locally
 
 This repository should be cloned **next to** the sites, so that they all share a parent folder:
@@ -224,7 +252,7 @@ overrides:
 4. In each site, move to the new tag:
 
    ```bash
-   pnpm add github:arashnrim/design#v0.3.0
+   pnpm add github:arashnrim/design#v0.4.0
    ```
 
 Versioning is semver-ish: renaming or removing a token, class, or component prop counts as a breaking change, which bumps the minor version while this is still on `0.x`.

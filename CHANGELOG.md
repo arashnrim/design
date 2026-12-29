@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+### Minor Changes
+
+- Added `@arashnrim/design/motion`, which eases things into place the first time
+  they're scrolled to. The base styles also stop scrolling smoothly for visitors
+  who prefer reduced motion.
+
 ## 0.3.0
 
 ### Minor Changes

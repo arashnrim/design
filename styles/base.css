@@ -6,6 +6,12 @@ html {
   font-size: var(--body);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background-color: var(--color-bg);
   margin: 0;
