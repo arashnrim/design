@@ -18,9 +18,9 @@ This project is intentionally small, but the goal is to at least pull everything
 
 <details>
 
-<summary>AI-assisted development notice</summary>
+<summary>AI-assisted development disclaimer</summary>
 
-This project was made with the assistance of LLMs. Any implementation done by them have been reviewed.
+This project is created and maintained with the assistance of agentic AI systems. All changes are reviewed by a human before they're published. Things may move around and change frequently!
 
 </details>
 
@@ -46,6 +46,20 @@ design/
 └── fonts/                    JetBrains Mono (variable, woff2)
 ```
 
+<details>
+
+<summary>Why isn't the code in <code>src/</code> in TypeScript?</summary>
+
+I wish it was too. The consumer repos install this repository as it is, without a build step, and Node refuses to run TypeScript from inside `node_modules`. So the code is JavaScript, with its types in the `.d.ts` files beside it. After changing either, check that they still agree:
+
+```bash
+pnpm check
+```
+
+`styles/` and `fonts/` stay outside `src/` because the garden refers to their files by path.
+
+</details>
+
 ### Tokens
 
 |   Group    | Tokens                                                                                                                                         |
@@ -66,73 +80,6 @@ Every token can be overridden by a site, such as on `:root`:
   --badge-bg: #1f1f1f88;
 }
 ```
-
-## Getting started
-
-### 1. Add the dependency
-
-Changes are pinned to release tag, automatically produced and managed by Changesets. The lockfile on each site records the exact commit, so builds (including Vercel's) stay reproducible.
-
-```bash
-pnpm add github:arashnrim/design#v0.5.0
-```
-
-### 2. Register the integration
-
-The integration replaces the `fonts` block in `astro.config.mjs`.
-
-```js
-import { defineConfig } from "astro/config";
-import design from "@arashnrim/design";
-
-export default defineConfig({
-  integrations: [design() /* , ...others */],
-});
-```
-
-Some config can't read CSS variables (like `astro-expressive-code`'s), so the font stacks are exported directly too:
-
-```js
-import design, { fontStacks } from "@arashnrim/design";
-
-expressiveCode({
-  styleOverrides: {
-    uiFontFamily: fontStacks.sans,
-    codeFontFamily: fontStacks.mono,
-  },
-});
-```
-
-#### Why does it download a font?
-
-[General Sans](https://www.fontshare.com/fonts/general-sans) is free to use on our own sites, but [its licence](https://www.fontshare.com/licenses/itf-ffl) doesn't allow sharing the files through a repository like this one. So the first build downloads them from Fontshare and keeps them in Astro's cache (`node_modules/.astro/general-sans/`). If that fails, the build stops instead of going live without the font, which is what Astro's own Fontshare provider would do.
-
-Anything else that needs the font files can call `fetchGeneralSans(directory)` from `@arashnrim/design/fonts`, or run `design-fonts <directory>`, like the garden does. Just **don't commit them!**
-
-### 3. Load the styles and fonts in the base layout
-
-The shared CSS should be imported **before** any of the site's own styles, so that the site's overrides win.
-
-```astro
----
-import "@arashnrim/design/styles.css";
-import Footer from "@arashnrim/design/components/Footer.astro";
-import { Font } from "astro:assets";
----
-
-<html lang="en">
-  <head>
-    <Font cssVariable="--font-general-sans" />
-    <Font cssVariable="--font-jetbrains-mono" />
-  </head>
-  <body>
-    <slot />
-    <Footer path="~/blog" repoURL="https://github.com/arashnrim/blog" />
-  </body>
-</html>
-```
-
-If a page only wants some of the styles, the individual layers are exported as well: `@arashnrim/design/tokens.css`, `/base.css`, and `/utilities.css`.
 
 ### Components
 
@@ -192,51 +139,125 @@ Nothing is hidden before it enters, so pages still work without JavaScript, and 
 
 **Leave articles still.** Text that moves while someone is reading it is distracting, so this is for the pages that lead to them.
 
+## Getting started
+
+To get started, you'll need to add the dependency, register the integration, then perform any config to point and adopt the `@arashnrim/design` package.
+
+1. Add the dependency — changes are pinned to release tag, automatically produced and managed by Changesets. The lockfile on each site records the exact commit, so builds (including Vercel's) stay reproducible.
+
+   ```bash
+   pnpm add github:arashnrim/design#v0.5.0
+   ```
+
+2. Register the integration — the integration replaces the `fonts` block in `astro.config.mjs`.
+
+   ```js
+   import { defineConfig } from "astro/config";
+   import design from "@arashnrim/design";
+
+   export default defineConfig({
+     integrations: [design() /* , ...others */],
+   });
+   ```
+
+   Some config can't read CSS variables (e.g. `astro-expressive-code`), so the font stacks are exported directly too:
+
+   ```js
+   import design, { fontStacks } from "@arashnrim/design";
+
+   expressiveCode({
+     styleOverrides: {
+       uiFontFamily: fontStacks.sans,
+       codeFontFamily: fontStacks.mono,
+     },
+   });
+   ```
+
+<details>
+
+<summary>Why does this package download a font?</summary>
+
+Because of licencing! [General Sans](https://www.fontshare.com/fonts/general-sans) is free to use on our own sites, but [its licence](https://www.fontshare.com/licenses/itf-ffl) doesn't allow sharing the files through a repository like this one. My workaround here is to download the source files from Fontshare first and keep them in Astro's cache (`node_modules/.astro/general-sans/`) for consumption. If that fails, the build stops instead of going live without the font, which is what Astro's own Fontshare provider would do.
+
+Anything else that needs the font files can call `fetchGeneralSans(directory)` from `@arashnrim/design/fonts`, or run `design-fonts <directory>`, like the garden does. Just don't commit them!
+
+</details>
+
+3. Load the styles and fonts in the base layout
+
+   The shared CSS should be imported **before** any of the site's own styles, so that the site's overrides win.
+
+   ```astro
+   ---
+   import "@arashnrim/design/styles.css";
+   import Footer from "@arashnrim/design/components/Footer.astro";
+   import { Font } from "astro:assets";
+   ---
+
+   <html lang="en">
+     <head>
+       <Font cssVariable="--font-general-sans" />
+       <Font cssVariable="--font-jetbrains-mono" />
+     </head>
+     <body>
+       <slot />
+       <Footer path="~/blog" repoURL="https://github.com/arashnrim/blog" />
+     </body>
+   </html>
+   ```
+
+   If a page only wants some of the styles, the individual layers are exported as well: `@arashnrim/design/tokens.css`, `/base.css`, and `/utilities.css`.
+
 ## Working on it locally
 
-This repository should be cloned **next to** the sites, so that they all share a parent folder:
+You'll need to do a few extra steps to make sure that local consumer repos (i.e. `website`, `blog`, `garden`, and `guestbook`) can load the files here and build properly.
 
-```
-~/code/
-├── design/
-├── website/
-└── blog/
-```
+0. Clone this repo adjacent to the local consumer repos such that they all share a parent folder:
 
-Then, install this repository's own dependencies once. It needs its own copy of `astro` because a linked package resolves imports from where it actually lives, not from the site:
+   ```
+   ~/code/
+   ├── design/
+   ├── website/
+   └── blog/
+   ```
 
-```bash
-cd ~/code/design && pnpm install
-```
+<details>
 
-After that, point a site at the working copy:
+<summary>Why adjacent folders?</summary>
 
-```bash
-cd ~/code/blog && pnpm link ../design
-```
+Astro 7 mistakes a linked `.astro` file for a path inside the site when the two share no parent folder besides `/` (like `/home/...` and `/tmp/...`, or different drives on Windows), and the build fails with `No cached compile metadata found`. Keeping the repositories side by side avoids that entirely.
 
-Running `pnpm dev` in the site now hot-reloads any edits to the tokens, styles, and components here, without needing a refresh. The integration lets Vite serve this folder while it's linked, so no extra site config is needed.
+</details>
 
-`pnpm link` doesn't touch `package.json`; instead, it adds an override to the site's `pnpm-workspace.yaml` (creating the file if needed):
+1. Install this repository's own dependencies once. It needs its own copy of `astro` because a linked package resolves imports from where it actually lives, not from the site:
 
-```yaml
-overrides:
-  "@arashnrim/design": link:../design
-```
+   ```bash
+   cd ~/code/design && pnpm install
+   ```
 
-**Don't commit that!** `../design` doesn't exist on Vercel, so the deploy would fail. To go back to the released version, run `pnpm unlink @arashnrim/design`, which removes the override, along with the file if pnpm created it.
+2. Once dependencies are installed, point the consumer repo at the working copy:
 
-> **Why the sibling folders?** Astro 7 mistakes a linked `.astro` file for a path inside the site when the two share no parent folder besides `/` (like `/home/…` and `/tmp/…`, or different drives on Windows), and the build fails with `No cached compile metadata found`. Keeping the repositories side by side avoids that entirely.
+   ```bash
+   cd ~/code/blog && pnpm link ../design
+   ```
 
-### Why isn't it in TypeScript?
+3. Continue to start the dev server and work as usual in the consumer repo:
 
-The sites install this repository as it is, without a build step, and Node refuses to run TypeScript from inside `node_modules`. So the code is JavaScript, with its types in the `.d.ts` files beside it. After changing either, check that they still agree:
+   ```bash
+   pnpm dev
+   ```
 
-```bash
-pnpm check
-```
+   Any edits to the tokens, styles, and components here are now hot-loaded without needing a refresh. The integration lets Vite serve this folder while it's linked, so no extra site config is needed.
 
-`styles/` and `fonts/` stay outside `src/` because the garden refers to their files by path.
+> [!WARNING]
+> `pnpm link` doesn't touch `package.json`; instead, it adds an override to the site's `pnpm-workspace.yaml` (creating the file if needed):
+>
+> ```yaml
+> overrides:
+>   "@arashnrim/design": link:../design
+> ```
+>
+> **Don't commit that!** `../design` doesn't exist on Vercel, so the deploy would fail. To go back to the released version, run `pnpm unlink @arashnrim/design`, which removes the override, along with the file if pnpm created it.
 
 ## Releasing
 
