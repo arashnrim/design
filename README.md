@@ -224,10 +224,7 @@ overrides:
   "@arashnrim/design": link:../design
 ```
 
-**Don't commit that!** `../design` doesn't exist on Vercel, so the deploy would fail. To go back to the released version:
-
-- **pnpm 12** (the blog): `pnpm unlink @arashnrim/design` removes the override, along with the file if pnpm created it.
-- **pnpm 10** (the website): `pnpm unlink` says "Nothing to unlink" and leaves the override in place. Delete those two lines from `pnpm-workspace.yaml` by hand, then run `pnpm install`.
+**Don't commit that!** `../design` doesn't exist on Vercel, so the deploy would fail. To go back to the released version, run `pnpm unlink @arashnrim/design`, which removes the override, along with the file if pnpm created it.
 
 > **Why the sibling folders?** Astro 7 mistakes a linked `.astro` file for a path inside the site when the two share no parent folder besides `/` (like `/home/…` and `/tmp/…`, or different drives on Windows), and the build fails with `No cached compile metadata found`. Keeping the repositories side by side avoids that entirely.
 
