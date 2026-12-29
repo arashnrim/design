@@ -10,6 +10,20 @@ The source code features the following tech stack:
 |              Plain CSS               | The language the tokens and styles are written in. Custom properties make it easy for each site to override whatever it needs to.     |
 | [Changesets](https://changesets.dev) | The tool used to manage versions and the changelog. It lets me tag releases that the sites can pin to.                                |
 
+<details>
+
+<summary>AI-assisted development disclaimer</summary>
+
+This package was created with and is actively being maintained by agentic AI systems. I handed this repo over to test what these systems were capable of, and while I'm still working through how everything connects, especially between this package and the consumer repos, things may continue to shift around frequently. These systems' contributions to this repo include:
+
+- The initial extraction of shared/common styles from my website and blog;
+- Identifying the limitation with General Sans' licence and prompting for the solution to programmatically retrieve and bundle it instead;
+- Link preview images (`@arashnrim/design/link-preview`), iterated with me through a Figma file;
+- Animations (`@arashnrim/design/motion`); and
+- Project refactoring (e.g. moving files and their type declarations to `src/`).
+
+</details>
+
 ## Motivations
 
 The website and the blog started out as two separate projects, each with its own copy of the same colours, type scale, fonts, and footer. Every small tweak meant making the same change twice, and I figured now would be a better time than any to unify the design language after both websites have styles that are starting to drift.
