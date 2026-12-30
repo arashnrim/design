@@ -18,7 +18,17 @@ export default function design() {
   return {
     name: "@arashnrim/design",
     hooks: {
-      "astro:config:setup": async ({ command, config, updateConfig }) => {
+      "astro:config:setup": async ({
+        addMiddleware,
+        command,
+        config,
+        updateConfig,
+      }) => {
+        addMiddleware({
+          order: "post",
+          entrypoint: "@arashnrim/design/links-middleware",
+        });
+
         if (command === "dev") {
           // Vite won't serve a `pnpm link`ed package unless it's allowed here.
           // Setting this turns off Vite's own detection of the site's root, so

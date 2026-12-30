@@ -17,6 +17,8 @@
     "src/index.js",
     "src/fonts.js",
     "src/link-preview.js",
+    "src/links.js",
+    "src/links-middleware.js",
     "src/motion.js",
     "src/bin.js"
   ]

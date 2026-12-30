@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+### Minor Changes
+
+- Links to other sites now end with a mark (~, fn(), Δ and ✍️ for Arash's own, ↗ for
+  the rest), and outbound ones open in a new tab. The integration does this for every
+  link; `data-mark="none"` and `data-divider="none"` turn the mark or its line off, and
+  `data-tab="same"` or `data-tab="new"` picks the tab.
+
 ## 0.5.0
 
 ### Minor Changes

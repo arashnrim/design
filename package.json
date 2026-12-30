@@ -1,6 +1,6 @@
 {
   "name": "@arashnrim/design",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Shared design language (tokens, base styles, fonts and components) for arash.codes and blog.arash.codes.",
   "type": "module",
   "license": "MIT",
@@ -26,6 +26,11 @@
       "types": "./src/link-preview.d.ts",
       "default": "./src/link-preview.js"
     },
+    "./links": {
+      "types": "./src/links.d.ts",
+      "default": "./src/links.js"
+    },
+    "./links-middleware": "./src/links-middleware.js",
     "./motion": {
       "types": "./src/motion.d.ts",
       "default": "./src/motion.js"
@@ -34,6 +39,7 @@
     "./tokens.css": "./styles/tokens.css",
     "./base.css": "./styles/base.css",
     "./utilities.css": "./styles/utilities.css",
+    "./links.css": "./styles/links.css",
     "./components/*": "./components/*",
     "./fonts/*": "./fonts/*"
   },

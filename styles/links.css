@@ -1,0 +1,126 @@
+/* The marks after links: ~ to arash.codes, fn() to the blog, Δ to the
+   garden, the writing hand to the guestbook and ↗ to other sites.
+   `src/links.js` decides which links get one. */
+
+a[data-mark="outbound"] {
+  --mark: "↗";
+  --mark-font: var(--mono);
+  --mark-size: 1;
+  --mark-gap: 0.3em;
+  /* Halfway up the glyph, and its font's ascent and descent, in the mark's ems */
+  --mark-middle: 0.48;
+  --mark-ascent: 1.02;
+  --mark-descent: 0.3;
+}
+
+a[data-mark="home"] {
+  --mark: "~";
+  --mark-font: var(--mono);
+  --mark-size: 1;
+  --mark-gap: 0.3em;
+  --mark-middle: 0.353;
+  --mark-ascent: 1.02;
+  --mark-descent: 0.3;
+}
+
+a[data-mark="blog"] {
+  --mark: "fn()";
+  --mark-font: var(--mono);
+  --mark-weight: 800;
+  --mark-style: italic;
+  --mark-size: 0.65;
+  --mark-gap: 0.5em;
+  --mark-middle: 0.365;
+  --mark-ascent: 1.02;
+  --mark-descent: 0.3;
+}
+
+a[data-mark="garden"] {
+  --mark: "Δ";
+  --mark-font: var(--sans);
+  --mark-size: 0.85;
+  --mark-gap: 0.3em;
+  --mark-middle: 0.359;
+  --mark-ascent: 1.01;
+  --mark-descent: 0.24;
+}
+
+/* The guestbook's favicon, as a picture because devices each draw ✍ their own way.
+   It's inlined so that every site can use it, whatever its bundler. */
+a[data-mark="guestbook"] {
+  --mark: "";
+  --mark-font: var(--mono);
+  --mark-size: 0.85;
+  --mark-gap: 0.3em;
+  --mark-width: 1.0875em;
+  --mark-middle: 0.36;
+  --mark-ascent: 1.02;
+  --mark-descent: 0.3;
+}
+
+a[data-mark="guestbook"]::after {
+  /* 1.05em is the picture's height. */
+  background: url("data:image/webp;base64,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")
+    no-repeat 0 calc((var(--mark-ascent) - var(--mark-middle) - 1.05 / 2) * 1em) /
+    var(--mark-width) content-box border-box;
+}
+
+a:is(
+    [data-mark="home"],
+    [data-mark="blog"],
+    [data-mark="garden"],
+    [data-mark="guestbook"],
+    [data-mark="outbound"]
+  )::after {
+  /* Centres the mark on General Sans's capitals, which are 0.718em tall. */
+  --shift: calc(var(--mark-middle) - 0.359 / var(--mark-size));
+  /* The link's box, 1.01em above the baseline and 0.24em below, in the mark's ems */
+  --box-top: calc(1.01 / var(--mark-size) + var(--shift));
+  --box-bottom: calc(0.24 / var(--mark-size) - var(--shift));
+  --pad-top: max(0, var(--box-top) - var(--mark-ascent));
+  --pad-bottom: max(0, var(--box-bottom) - var(--mark-descent));
+
+  /* The word joiner keeps the mark on the same line as the last word. */
+  content: "\2060" var(--mark);
+  content: "\2060" var(--mark) / "";
+  position: relative;
+  top: calc(var(--shift) * 1em);
+  margin-left: var(--mark-gap);
+  padding-right: var(--mark-width, 0px);
+  font-family: var(--mark-font);
+  font-size: calc(var(--mark-size) * 1em);
+  font-style: var(--mark-style, normal);
+  font-weight: var(--mark-weight, 600);
+  line-height: 0;
+}
+
+/* The divider is a border, because browsers draw every border equally thick, which
+   they don't do for a painted line. It would be as tall as the mark's own box, so
+   the image cuts it down to the link's. The padding only makes room for it. */
+a:is(
+    [data-mark="home"],
+    [data-mark="blog"],
+    [data-mark="garden"],
+    [data-mark="guestbook"],
+    [data-mark="outbound"]
+  ):not([data-divider="none"])::after {
+  --line-top: calc(
+    (var(--mark-ascent) + var(--pad-top) - var(--box-top)) * 1em
+  );
+  --line-bottom: calc(var(--line-top) + 1.25em / var(--mark-size));
+
+  padding: calc(var(--pad-top) * 1em) calc(0.25em / var(--mark-size))
+    calc(var(--pad-bottom) * 1em);
+  /* Less the link's own padding. A negative margin would do the same, but can make a
+     link wrap in a box that fits it exactly. */
+  padding-right: calc(
+    var(--mark-width, 0px) + 0.25em / var(--mark-size) - 2.5px
+  );
+  border-left: 1px solid;
+  border-image: linear-gradient(
+      transparent var(--line-top),
+      currentColor var(--line-top) var(--line-bottom),
+      transparent var(--line-bottom)
+    )
+    0 0 0 1;
+}

@@ -46,14 +46,17 @@ design/
 │   ├── index.js              Astro integration that registers the fonts, plus `fontStacks`
 │   ├── fonts.js              downloads General Sans from Fontshare
 │   ├── link-preview.js       draws the images shown when a link is shared
+│   ├── links.js              decides which links get a mark, and which open in a new tab
+│   ├── links-middleware.js   applies that to every page of an Astro site
 │   ├── motion.js             eases things into place as they're scrolled to
 │   ├── bin.js                the same download as a command, for sites without Astro
 │   └── *.d.ts                types for each of the above
 ├── styles/
-│   ├── index.css             imports the three files below, in order
+│   ├── index.css             imports the four files below, in order
 │   ├── tokens.css            custom properties: colour, type, shape, layout
 │   ├── base.css              element defaults (body, links, headings, code…)
-│   └── utilities.css         .container, .title, .subtitle, .badge
+│   ├── utilities.css         .container, .title, .subtitle, .badge
+│   └── links.css             the marks after links: ~, fn(), Δ, ✍️ and ↗
 ├── components/
 │   ├── Footer.astro          the terminal-style footer
 │   └── UnstyledAnchor.astro  an <a> without the global link styling
@@ -106,6 +109,32 @@ Every token can be overridden by a site, such as on `:root`:
 | `branch`  |    No    | `"main"`                           |
 
 `<UnstyledAnchor>` accepts any attribute an `<a>` would.
+
+### Link marks
+
+Links that lead to another site say so with a mark at the end:
+
+|  Mark  | Leads to      | `data-mark` | Opens in     |
+| :----: | :------------ | :---------- | :----------- |
+|   ~    | arash.codes   | `home`      | The same tab |
+| `fn()` | The blog      | `blog`      | The same tab |
+|   Δ    | The garden    | `garden`    | The same tab |
+|   ✍️   | The guestbook | `guestbook` | The same tab |
+|   ↗    | Another site  | `outbound`  | A new tab    |
+
+There's no component to remember. On the Astro sites, the integration adds middleware that goes through the links in each finished page, so an ordinary `<a>` or Markdown link is enough. Links that contain only an image, that stay on the same site, or that already say the name (like "Δ Delta") have no mark.
+
+Anything a link sets for itself is kept:
+
+```html
+<a href="https://example.com" data-tab="same">Same tab</a>
+<a href="/about" data-tab="new">New tab</a>
+<a href="https://example.com" rel="noopener nofollow">Its own rel</a>
+<a href="https://example.com" data-mark="none">No mark</a>
+<a href="https://example.com" data-divider="none">No line before the mark</a>
+```
+
+HTML added by a script never passes through the middleware, so run it through `markLinks` from `@arashnrim/design/links` first. The garden isn't an Astro site, so it has a small plugin that calls `getLinkDefaults` from the same file.
 
 ### Link previews
 
@@ -160,7 +189,7 @@ To get started, you'll need to add the dependency, register the integration, the
 1. Add the dependency — changes are pinned to release tag, automatically produced and managed by Changesets. The lockfile on each site records the exact commit, so builds (including Vercel's) stay reproducible.
 
    ```bash
-   pnpm add github:arashnrim/design#v0.5.0
+   pnpm add github:arashnrim/design#v0.6.0
    ```
 
 2. Register the integration — the integration replaces the `fonts` block in `astro.config.mjs`.
@@ -296,7 +325,7 @@ Astro 7 mistakes a linked `.astro` file for a path inside the site when the two 
 4. In each site, move to the new tag:
 
    ```bash
-   pnpm add github:arashnrim/design#v0.5.0
+   pnpm add github:arashnrim/design#v0.6.0
    ```
 
 Versioning is semver-ish: renaming or removing a token, class, or component prop counts as a breaking change, which bumps the minor version while this is still on `0.x`.
