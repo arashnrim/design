@@ -30,20 +30,6 @@ The website and the blog started out as two separate projects, each with its own
 
 This project is intentionally small, but the goal is to at least pull everything common into one place. It's also a little experiment in learning more about linked packages!
 
-<details>
-
-<summary>AI-assisted development disclaimer</summary>
-
-This package was created with and is actively being maintained by agentic AI systems. I handed this repo over to test what these systems were capable of, and while I'm still working through how everything connects, especially between this package and the consumer repos, things may continue to shift around frequently. These systems' contributions to this repo include:
-
-- The initial extraction of shared/common styles from my website and blog;
-- Identifying the limitation with General Sans' licence and prompting for the solution to programmatically retrieve and bundle it instead;
-- Link preview images (`@arashnrim/design/link-preview`), iterated with me through a Figma file;
-- Animations (`@arashnrim/design/motion`); and
-- Project refactoring (e.g. moving files and their type declarations to `src/`)
-
-</details>
-
 ## Project structure
 
 ```
