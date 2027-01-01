@@ -23,6 +23,69 @@
   user-select: none;
 }
 
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  min-height: 48px;
+  border: 3px solid var(--color-surface-strong);
+  border-radius: var(--button-radius);
+  padding: 0.25em 0.75em;
+  background-color: transparent;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.28;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out;
+}
+
+.button[hidden] {
+  display: none;
+}
+
+/* For buttons on top of pictures and colours */
+.button--glass {
+  border-color: transparent;
+  background-color: var(--color-bg-translucent);
+}
+
+.button:not(:disabled):hover {
+  background-color: var(--color-surface);
+}
+
+.button--glass:not(:disabled):hover {
+  background-color: #0a0a0add;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.button[aria-pressed="true"] {
+  border-color: var(--color-text);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* High-contrast modes replace border colours. */
+@media (forced-colors: active) {
+  .button[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+
 @media screen and (min-width: 1024px) {
   .container {
     padding: calc(var(--section-padding) / 3) var(--section-padding);

@@ -29,6 +29,8 @@
   --radius-sm: 0.5em;
   --radius-md: 0.75em;
   --radius: 1em;
+  /* The same corners on every button, whatever its text size */
+  --button-radius: calc(0.3 * var(--body));
 
   /* Layout */
   --section-padding: 3em;

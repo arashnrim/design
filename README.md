@@ -47,7 +47,7 @@ design/
 │   ├── index.css             imports the four files below, in order
 │   ├── tokens.css            custom properties: colour, type, shape, layout
 │   ├── base.css              element defaults (body, links, headings, code…)
-│   ├── utilities.css         .container, .title, .subtitle, .badge
+│   ├── utilities.css         .container, .title, .subtitle, .badge, .button
 │   └── links.css             the marks after links: ~, fn(), Δ, ✍️ and ↗
 ├── components/
 │   ├── Footer.astro          the terminal-style footer
@@ -76,7 +76,7 @@ pnpm check
 |  Neutrals  | `--color-bg`, `--color-bg-translucent`, `--color-surface`, `--color-surface-strong`, `--color-selection`, `--color-text`, `--color-text-muted` |
 |  Accents   | `--color-info`, `--color-warning`, `--color-danger`                                                                                            |
 |    Type    | `--sans`, `--mono`, `--body`, `--subtitle`, `--title`, `--code`                                                                                |
-|   Shape    | `--radius-sm` (0.5em), `--radius-md` (0.75em), `--radius` (1em)                                                                                |
+|   Shape    | `--radius-sm` (0.5em), `--radius-md` (0.75em), `--radius` (1em), `--button-radius`                                                             |
 |   Layout   | `--section-padding` (3em, then 6em at 768px and 12em at 1024px), `--measure` (920px)                                                           |
 | Components | `--badge-bg`                                                                                                                                   |
 
@@ -101,6 +101,19 @@ Every token can be overridden by a site, such as on `:root`:
 | `branch`  |    No    | `"main"`                           |
 
 `<UnstyledAnchor>` accepts any attribute an `<a>` would.
+
+### Buttons
+
+Add `.button` to a `<button>`, or to an `<a>` that should look like one:
+
+```html
+<button type="button" class="button">Flip card</button>
+<a class="button button--glass" href="https://example.com">Website</a>
+```
+
+`.button--glass` is a see-through version for buttons that sit on a picture. Both take the size of the text around them, and real buttons also have looks for `disabled` and `aria-pressed="true"`.
+
+Links in running text should stay plain links.
 
 ### Link marks
 
@@ -181,7 +194,7 @@ To get started, you'll need to add the dependency, register the integration, the
 1. Add the dependency — changes are pinned to release tag, automatically produced and managed by Changesets. The lockfile on each site records the exact commit, so builds (including Vercel's) stay reproducible.
 
    ```bash
-   pnpm add github:arashnrim/design#v0.6.0
+   pnpm add github:arashnrim/design#v0.7.0
    ```
 
 2. Register the integration — the integration replaces the `fonts` block in `astro.config.mjs`.
@@ -317,7 +330,7 @@ Astro 7 mistakes a linked `.astro` file for a path inside the site when the two 
 4. In each site, move to the new tag:
 
    ```bash
-   pnpm add github:arashnrim/design#v0.6.0
+   pnpm add github:arashnrim/design#v0.7.0
    ```
 
 Versioning is semver-ish: renaming or removing a token, class, or component prop counts as a breaking change, which bumps the minor version while this is still on `0.x`.

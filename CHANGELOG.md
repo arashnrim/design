@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0
+
+### Minor Changes
+
+- Added `.button`, a shared button for links and real buttons alike, with hovered,
+  focused, pressed and disabled looks. `.button--glass` is a see-through version for
+  buttons on top of pictures, and `--button-radius` holds the corners they share.
+
 ## 0.6.0
 
 ### Minor Changes
