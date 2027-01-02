@@ -1,3 +1,5 @@
+![The fonts, colours, link marks and button that my websites share](docs/banner.png)
+
 # design
 
 Welcome to the repository of the shared design language behind [my website](https://arash.codes), [function()](https://blog.arash.codes) (my blog), and [my guestbook](https://guestbook.arash.codes)! It holds the design tokens, base styles, fonts, and a couple of Astro components that all three sites use, so that they look and feel like they belong to the same person. [Δ Delta](https://garden.arash.codes), my digital garden, borrows the colours and fonts too.
