@@ -194,7 +194,7 @@ To get started, you'll need to add the dependency, register the integration, the
 1. Add the dependency — changes are pinned to release tag, automatically produced and managed by Changesets. The lockfile on each site records the exact commit, so builds (including Vercel's) stay reproducible.
 
    ```bash
-   pnpm add github:arashnrim/design#v0.7.0
+   pnpm add github:arashnrim/design#v0.7.1
    ```
 
 2. Register the integration — the integration replaces the `fonts` block in `astro.config.mjs`.
@@ -330,7 +330,7 @@ Astro 7 mistakes a linked `.astro` file for a path inside the site when the two 
 4. In each site, move to the new tag:
 
    ```bash
-   pnpm add github:arashnrim/design#v0.7.0
+   pnpm add github:arashnrim/design#v0.7.1
    ```
 
 Versioning is semver-ish: renaming or removing a token, class, or component prop counts as a breaking change, which bumps the minor version while this is still on `0.x`.

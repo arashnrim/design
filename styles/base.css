@@ -12,13 +12,23 @@ html {
 
 body {
   background-color: var(--color-bg);
-  margin: 0;
-}
-
-* {
   color: var(--color-text);
   font-family: var(--sans);
   font-weight: 500;
+  margin: 0;
+}
+
+/* Browsers give these their own text styles instead of letting them inherit. */
+a,
+button,
+input,
+select,
+option,
+textarea,
+dialog {
+  color: inherit;
+  font-family: inherit;
+  font-weight: inherit;
 }
 
 *::selection {

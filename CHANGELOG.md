@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1
+
+### Patch Changes
+
+- Text styles are now inherited from the page instead of being set on every element, so bold text looks bold again and nested text matches what it sits in.
+
 ## 0.7.0
 
 ### Minor Changes

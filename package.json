@@ -1,6 +1,6 @@
 {
   "name": "@arashnrim/design",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Shared design language (tokens, base styles, fonts and components) for arash.codes and blog.arash.codes.",
   "type": "module",
   "license": "MIT",
